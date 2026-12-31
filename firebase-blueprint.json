@@ -1,0 +1,364 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile linking the authenticated Google account to an AlwaysUs couple space.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document path."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address (private to owner)."
+        },
+        "coupleId": {
+          "type": "string",
+          "description": "Active couple space document ID, omitted until joined or created."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "CoupleSpace": {
+      "title": "CoupleSpace",
+      "description": "Shared space for two partners storing relationship start timestamp, names, and invite code.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the partner who created the couple space."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Array of 1 to 2 authenticated member UIDs."
+        },
+        "coupleName": {
+          "type": "string",
+          "description": "Display title of the couple space."
+        },
+        "partner1Name": {
+          "type": "string",
+          "description": "First partner name."
+        },
+        "partner2Name": {
+          "type": "string",
+          "description": "Second partner name (empty or placeholder until joined/edited)."
+        },
+        "inviteCode": {
+          "type": "string",
+          "description": "Immutable 6-character uppercase alphanumeric pairing code."
+        },
+        "startEpochMillis": {
+          "type": "integer",
+          "description": "Configurable relationship start timestamp in UTC milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "memberUids",
+        "coupleName",
+        "partner1Name",
+        "partner2Name",
+        "inviteCode",
+        "startEpochMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CoupleInvite": {
+      "title": "CoupleInvite",
+      "description": "Direct lookup document keyed by 6-character inviteCode pointing to a CoupleSpace.",
+      "type": "object",
+      "properties": {
+        "coupleId": {
+          "type": "string",
+          "description": "Referenced CoupleSpace document ID."
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Creator UID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["coupleId", "ownerUid", "createdAt"]
+    },
+    "CouplePhoto": {
+      "title": "CouplePhoto",
+      "description": "Shared memory photo in the couple album.",
+      "type": "object",
+      "properties": {
+        "coupleId": {
+          "type": "string",
+          "description": "Parent CoupleSpace ID."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "UID of partner who uploaded the photo."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of author."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized member UIDs of the couple."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Photo memory caption."
+        },
+        "locationLabel": {
+          "type": "string",
+          "description": "Optional place label."
+        },
+        "takenDateLabel": {
+          "type": "string",
+          "description": "Formatted date label for display."
+        },
+        "imageBase64": {
+          "type": "string",
+          "description": "Compressed JPEG Base64 string."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the photo is marked as a favorite."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "coupleId",
+        "authorUid",
+        "authorName",
+        "memberUids",
+        "caption",
+        "locationLabel",
+        "takenDateLabel",
+        "imageBase64",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LoveLetter": {
+      "title": "LoveLetter",
+      "description": "Sweet letter or message shared between partners.",
+      "type": "object",
+      "properties": {
+        "coupleId": {
+          "type": "string",
+          "description": "Parent CoupleSpace ID."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "UID of author."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of author."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized member UIDs of the couple."
+        },
+        "title": {
+          "type": "string",
+          "description": "Letter title."
+        },
+        "body": {
+          "type": "string",
+          "description": "Letter message body."
+        },
+        "moodTag": {
+          "type": "string",
+          "enum": ["Amor", "Gracias", "Te extraño", "Aniversario", "Sorpresa"],
+          "description": "Emotional category tag."
+        },
+        "openWhenPrompt": {
+          "type": "string",
+          "description": "Optional 'Abrir cuando...' prompt."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether marked favorite."
+        },
+        "opened": {
+          "type": "boolean",
+          "description": "Whether the partner has opened the letter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "coupleId",
+        "authorUid",
+        "authorName",
+        "memberUids",
+        "title",
+        "body",
+        "moodTag",
+        "openWhenPrompt",
+        "favorite",
+        "opened",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VisitedPlace": {
+      "title": "VisitedPlace",
+      "description": "Map pin representing a place the couple has visited together.",
+      "type": "object",
+      "properties": {
+        "coupleId": {
+          "type": "string",
+          "description": "Parent CoupleSpace ID."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "UID of partner who added the place."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of author."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized member UIDs of the couple."
+        },
+        "name": {
+          "type": "string",
+          "description": "Place or spot name."
+        },
+        "cityCountry": {
+          "type": "string",
+          "description": "City and country label."
+        },
+        "note": {
+          "type": "string",
+          "description": "Memory note from this visit."
+        },
+        "visitedDateLabel": {
+          "type": "string",
+          "description": "Formatted date label of visit."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Viaje", "Primera cita", "Restaurante", "Café", "Playa", "Ciudad", "Especial"],
+          "description": "Place category."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate (-90 to 90)."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate (-180 to 180)."
+        },
+        "googlePlaceId": {
+          "type": "string",
+          "description": "Optional Google Maps Place ID."
+        },
+        "address": {
+          "type": "string",
+          "description": "Optional formatted street address from Google Maps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "coupleId",
+        "authorUid",
+        "authorName",
+        "memberUids",
+        "name",
+        "cityCountry",
+        "note",
+        "visitedDateLabel",
+        "category",
+        "latitude",
+        "longitude",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile per authenticated user."
+    },
+    "/couples/{coupleId}": {
+      "schema": { "$ref": "#/entities/CoupleSpace" },
+      "description": "Shared space for a couple with configurable relationship start date."
+    },
+    "/couple_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/CoupleInvite" },
+      "description": "Lookup mapping 6-char invite codes to CoupleSpace IDs."
+    },
+    "/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/CouplePhoto" },
+      "description": "Shared couple photo album items."
+    },
+    "/letters/{letterId}": {
+      "schema": { "$ref": "#/entities/LoveLetter" },
+      "description": "Shared love letters and sweet messages."
+    },
+    "/places/{placeId}": {
+      "schema": { "$ref": "#/entities/VisitedPlace" },
+      "description": "Visited places pinned on the couple map."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AlwaysUs",
+  "description": "La app privada de Gabi y Jair con su álbum de fotos, cartas de amor, contador de tiempo juntos y mapa de lugares.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

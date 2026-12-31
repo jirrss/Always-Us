@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">AlwaysUs</string>
+    <string name="tagline">El rincón privado de Gabi &amp; Jair</string>
+    <string name="sign_in_google">Continuar con Google</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_album">Álbum</string>
+    <string name="nav_letters">Cartas</string>
+    <string name="nav_map">Mapa</string>
+    <string name="counter_title">Tiempo juntos</string>
+    <string name="configure_date">Configurar fecha</string>
+    <string name="years_label">Años</string>
+    <string name="months_label">Meses</string>
+    <string name="days_label">Días</string>
+    <string name="hours_label">Horas</string>
+    <string name="minutes_label">Minutos</string>
+    <string name="add_photo">Añadir foto</string>
+    <string name="write_letter">Escribir carta</string>
+    <string name="add_place">Añadir lugar</string>
+    <string name="sign_out">Cerrar sesión</string>
+</resources>
